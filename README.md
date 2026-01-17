@@ -8,97 +8,59 @@ Users can generate blocks automatically by describing an electronics product, dr
 The system follows a hybrid intelligence approach, combining frontend reliability with optional backend intelligence for scalability.
 
 ✨ Key Features
+
 🔹 Diagram Generation
-
 Generate electronics blocks from natural language input
-
 Intelligent identification of:
-
 Power Supply
-
 Input Sensors
-
 Control & Processing Unit
-
 Output Devices
-
 Peripheral Modules
 
 🔹 Interactive Editor
-
 Drag and drop blocks freely
-
 Editable block content
-
 Automatic connection lines between blocks
-
 Double-click annotations on any block
 
 🔹 Save & Load
-
 Save diagrams using browser storage
-
 Load previously saved diagrams
-
 Retains:
-
 Block positions
-
 Text content
-
 Annotations
 
 🔹 Export Options
-
 Export diagram data as JSON
-
 JSON can be reused, shared, or imported into other tools
-
 Architecture supports future exports (Draw.io, Image, PDF)
 
 🧠 Hybrid Intelligence Strategy (Professional Design)
-
 Frontend Intelligence (Default)
-
 Keyword-based component detection
-
-Works offline
-
 Instant response
-
 Reliable for demos and assignments
-
 Backend Intelligence (Optional)
-
 Node.js + Express API
-
 Can provide component intelligence from:
-
 Database
-
 Rule engines
-
 AI models (future scope)
 
 📌 Frontend fallback ensures system always works even if backend is unavailable.
 
 🛠️ Technology Stack
 Frontend
-
 HTML5
-
 CSS3
-
 JavaScript (Vanilla)
-
 SVG (for connections)
 
 Backend (Optional)
-
 Node.js
-
 Express.js
-
 REST API
 
 📂 Project Structure
@@ -146,35 +108,16 @@ WiFi Module
 Power Supply
 
 🔮 Future Enhancements
-
 Database-driven component intelligence
-
 AI-based system recommendation
-
 Export as image (PNG / SVG)
-
 Multi-diagram management dashboard
-
 Cloud-based storage
-
 Collaboration support
 
 🎓 Academic Relevance
-
 This project demonstrates:
-
 System design thinking
-
 Frontend & backend integration
-
 Scalable architecture
-
 Real-world engineering workflow
-
-Suitable for:
-
-Final-year project
-
-Mini project
-
-System design assignment
