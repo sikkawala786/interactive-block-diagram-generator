@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Block Diagram Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<h2 style = "text-align:center;background-color: rgb(202, 228, 228);">Interactive Block Diagram</h2>
+
+<br>
+
+<label>
+  <input type="checkbox" id="useBackend">
+  Use Backend Intelligence
+</label> <br>
+
+<div class="top-bar">
+    <br>
+  <input id="prompt" placeholder="Describe an electronics product...            " />
+  <button onclick="generateDiagram()">Generate Diagram</button>
+  <button onclick="saveDiagram()">Save</button>
+  <button onclick="exportJSON()">Export JSON</button>
+  <button onclick="downloadFile()">Export download File</button>
+  
+
+
+  <button onclick="window.location.href='saved-diagrams.html'">
+  Saved Diagrams
+</button>
+
+</div>
+
+
+
+<div id="diagram">
+
+     <svg id="connections"
+       style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+  </svg>
+
+  <div class="block" id="power">
+    <div class="block-title">Power Supply</div>
+    <div class="block-content" contenteditable="true"></div>
+  </div>
+
+  <div class="block" id="inputs">
+    <div class="block-title">Inputs Block</div>
+    <div class="block-content" contenteditable="true"></div>
+  </div>
+
+  <div class="block" id="control">
+    <div class="block-title">Control & Processing</div>
+    <div class="block-content" contenteditable="true"></div>
+  </div>
+
+  <div class="block" id="outputs">
+    <div class="block-title">Outputs Block</div>
+    <div class="block-content" contenteditable="true"></div>
+  </div>
+
+  <div class="block" id="others">
+    <div class="block-title">Other Peripherals</div>
+    <div class="block-content" contenteditable="true"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- html2canvas MUST be before script.js -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

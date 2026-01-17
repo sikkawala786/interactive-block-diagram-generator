@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Saved Diagrams</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .card button {
+      margin-top: 8px;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Saved Diagrams</h2>
+
+<div id="list"></div>
+
+<script>
+  const list = document.getElementById("list");
+  let diagrams = JSON.parse(localStorage.getItem("savedDiagrams")) || [];
+
+  function render() {
+    list.innerHTML = "";
+
+    if (diagrams.length === 0) {
+      list.innerHTML = "<p>No saved diagrams</p>";
+      return;
+    }
+
+    diagrams.forEach(d => {
+      const div = document.createElement("div");
+      div.className = "card";
+
+      div.innerHTML = `
+        <strong>${d.name}</strong><br>
+        <small>${d.date}</small><br><br>
+
+        <button onclick="openDiagram('${d.id}')">Edit</button>
+        <button onclick="renameDiagram('${d.id}')">Rename</button>
+        <button onclick="deleteDiagram('${d.id}')">Delete</button>
+      `;
+
+      list.appendChild(div);
+    });
+  }
+
+  function openDiagram(id) {
+    window.location.href = "index.html?diagramId=" + id;
+  }
+
+  function renameDiagram(id) {
+    const newName = prompt("Enter new name:");
+    if (!newName) return;
+
+    diagrams = diagrams.map(d =>
+      d.id === id ? { ...d, name: newName } : d
+    );
+
+    localStorage.setItem("savedDiagrams", JSON.stringify(diagrams));
+    render();
+  }
+
+  function deleteDiagram(id) {
+    if (!confirm("Delete this diagram?")) return;
+
+    diagrams = diagrams.filter(d => d.id !== id);
+    localStorage.setItem("savedDiagrams", JSON.stringify(diagrams));
+    render();
+  }
+
+  render();
+</script>
+
+
+</body>
+</html>

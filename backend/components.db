@@ -1,0 +1,15 @@
+CREATE TABLE components (
+  id INTEGER PRIMARY KEY,
+  keyword TEXT,
+  type TEXT,
+  display_name TEXT
+);
+
+INSERT INTO components VALUES
+(1, 'camera', 'inputs', 'Camera'),
+(2, 'motion', 'inputs', 'Motion Sensor'),
+(3, 'temperature', 'inputs', 'Temperature Sensor'),
+(4, 'motor', 'outputs', 'Motor'),
+(5, 'relay', 'outputs', 'Relay'),
+(6, 'wifi', 'others', 'WiFi Module'),
+(7, 'bluetooth', 'others', 'Bluetooth Module');
